@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Namratha 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:black;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+button{
+  padding:15px 40px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+.hidden{display:none}
+p{
+  max-width:700px;
+  line-height:1.8;
+  opacity:0;
+  transition:opacity 1s;
+}
+.show{opacity:1}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  font-size:30px;
+  animation:fall 4s linear;
+  cursor:pointer;
+}
+@keyframes fall{
+  from{top:-40px}
+  to{top:110vh}
+}
+
+/* FINALE OVERLAY */
+#finale{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  z-index:50;
+  overflow:hidden;
+}
+#finalText{
+  position:absolute;
+  top:40%;
+  width:100%;
+  font-size:42px;
+  color:#ff8fa3;
+  text-shadow:0 0 40px #ff4d6d;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 25px #ff4d6d}
+  to{text-shadow:0 0 60px #ff8fa3}
+}
+
+/* ROSES */
+.rose{
+  position:absolute;
+  top:-40px;
+  font-size:28px;
+  animation:roseFall linear forwards;
+}
+@keyframes roseFall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+/* QUOTES */
+.quote{
+  position:absolute;
+  color:white;
+  font-size:18px;
+  opacity:0;
+  animation:quoteFade 6s forwards;
+}
+@keyframes quoteFade{
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{opacity:0}
+}
+
+/* FIREWORKS */
+.spark{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation:spark 1.5s forwards;
+}
+@keyframes spark{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music">
+  <source src="https://cdn.pixabay.com/audio/2022/02/23/audio_9e7cddcbb4.mp3">
+</audio>
+
+<section id="intro">
+  <h1>Hey Namratha 💖</h1>
+  <p>This world was made only for you</p>
+  <button id="startBtn">Open My Heart</button>
+</section>
+
+<section id="story" class="hidden">
+  <p>From the moment you entered my life, everything felt warmer.</p>
+  <p>You became my calm, my smile, my home.</p>
+  <p>I don’t promise perfection — I promise choosing you.</p>
+  <button onclick="startGame()">Wanna Play a Game 💖</button>
+</section>
+
+<section id="game" class="hidden"></section>
+
+<!-- FINAL -->
+<div id="finale">
+  <div id="finalText">I love you Namratha ❤️ <br>will you be my valentine? </div></div>
+</div>
+
+<script>
+const music = document.getElementById("music");
+const intro = document.getElementById("intro");
+const story = document.getElementById("story");
+const game = document.getElementById("game");
+const finale = document.getElementById("finale");
+
+document.getElementById("startBtn").onclick = () => {
+  music.currentTime = 0;
+  music.play();
+  intro.style.display="none";
+  story.classList.remove("hidden");
+
+  document.querySelectorAll("#story p").forEach((p,i)=>{
+    setTimeout(()=>p.classList.add("show"), i*800);
+  });
+};
+
+function startGame(){
+  story.style.display="none";
+  game.classList.remove("hidden");
+
+  for(let i=0;i<12;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*90+"%";
+    h.onclick=()=>{
+      h.remove();
+      startFinale();
+    };
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  }
+}
+
+function startFinale(){
+  game.style.display="none";
+  finale.style.display="block";
+
+  // Roses
+  for(let i=0;i<25;i++){
+    const r=document.createElement("div");
+    r.className="rose";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"%";
+    r.style.animationDuration=5+Math.random()*4+"s";
+    finale.appendChild(r);
+  }
+
+  // Quotes
+  const quotes=[
+    "You are my forever 💖",
+    "My heart chose you",
+    "With you,days feel like spring",
+    "You are my sunshine",
+    "Every moment with you is precious",
+    "You complete me",
+    "Together,we are unstoppable",
+    "You are my greatest adventure",
+
+    "I choose you every day"
+  ];
+  quotes.forEach((q,i)=>{
+    const el=document.createElement("div");
+    el.className="quote";
+    el.innerText=q;
+    el.style.top=20+i*10+"%";
+    el.style.left=Math.random()*60+20+"%";
+    el.style.animationDelay=i+"s";
+    finale.appendChild(el);
+  });
+
+  // Fireworks
+  for(let i=0;i<90;i++){
+    const s=document.createElement("div");
+    s.className="spark";
+    s.style.left="50%";
+    s.style.top="50%";
+    s.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    s.style.setProperty("--x",(Math.random()*600-300)+"px");
+    s.style.setProperty("--y",(Math.random()*600-300)+"px");
+    finale.appendChild(s);
+  }
+
+  // Clean effects, keep message forever
+  setTimeout(()=>{
+    document.querySelectorAll(".rose, .spark, .quote").forEach(el=>el.remove());
+  },10000);
+}
+</script>
+
+</body>
+</html>
